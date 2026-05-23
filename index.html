@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCast — Tableau de bord météo</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">Sky<span>Cast</span></div>
+    <div class="header-sub">Tableau de bord météo</div>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+    <div class="unit-toggle">
+      <button class="unit-btn active" id="btn-celsius" onclick="setUnit('celsius')">°C</button>
+      <button class="unit-btn" id="btn-fahrenheit" onclick="setUnit('fahrenheit')">°F</button>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Rechercher une ville…" autocomplete="off" />
+      <button class="btn-search" id="btn-search">Chercher</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="panel">
+      <div class="panel-title">⭐ Favoris</div>
+      <ul class="favorites-list" id="favorites-list">
+        <li><span class="empty-msg">Aucun favori</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">🕐 Historique</div>
+      <ul class="history-list" id="history-list">
+        <li><span class="empty-msg">Aucune recherche</span></li>
+      </ul>
+      <div class="storage-info" id="storage-info"></div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="banner" id="banner"></div>
+
+    <div class="spinner-wrap" id="spinner">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- PLACEHOLDER -->
+    <div id="placeholder">
+      <div class="big-icon">🌤️</div>
+      <h2>Bienvenue sur SkyCast</h2>
+      <p>Recherchez une ville pour afficher la météo en temps réel.</p>
+    </div>
+
+    <!-- MÉTÉO ACTUELLE -->
+    <div id="weather-section" style="display:none"></div>
+
+    <!-- PRÉVISIONS 7 JOURS -->
+    <div id="forecast-section" style="display:none">
+      <div class="weather-card">
+        <div class="forecast-title">Prévisions sur 7 jours</div>
+        <div class="forecast-row" id="forecast-row"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
